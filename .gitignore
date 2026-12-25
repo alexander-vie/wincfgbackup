@@ -1,0 +1,15 @@
+# Build output (the build script writes to %LOCALAPPDATA%, but just in case)
+/cfgbackup.exe
+/*.exe
+/config-backup/
+
+# Test artifacts
+*.out
+*.test
+coverage.html
+
+# Editor / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

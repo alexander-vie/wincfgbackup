@@ -1,0 +1,776 @@
+schema: migration-mapping/v1
+updated: 2026-11-19
+
+# Kuratierte Zuordnung installierter Software zu einer Installationsquelle.
+# Siehe README.md in diesem Verzeichnis fuer Schema und Regeln.
+#
+# Erhoben auf DASOMEN (Windows 11, winget 1.29.380) am 2026-11-19: 89 Eintraege,
+# fuer die winget allein keine brauchbare Zuordnung liefert.
+#
+# Reihenfolge: winget, msstore, url, manual, skip. Innerhalb alphabetisch nach id.
+# "names" enthaelt immer den exakten ARP-Anzeigenamen - der Vergleich laeuft
+# auf beiden Seiten durch dieselbe Normalisierung (Version, x64, Klammern weg).
+
+entries:
+
+  # ---------------------------------------------------------------- winget
+
+  - id: map:avidemux
+    match:
+      names: ["Avidemux VC++ 64bits"]
+      publishers: ["Mean", "Avidemux"]
+    source:
+      type: winget
+      package: Avidemux.Avidemux
+      version_policy: current
+    verified:
+      at: 2026-11-19
+      how: "winget show --id Avidemux.Avidemux -e"
+      package_version: 2.8.1
+
+  - id: map:dotnet-desktopruntime-10
+    match:
+      names: ["Microsoft Windows Desktop Runtime 10.0.15 (x64)"]
+      publishers: ["Microsoft Corporation"]
+    source:
+      type: winget
+      package: Microsoft.DotNet.DesktopRuntime.10
+      version_policy: major
+    verified:
+      at: 2026-11-19
+      how: "winget show --id Microsoft.DotNet.DesktopRuntime.10 -e"
+      package_version: 10.0.15
+
+  - id: map:dotnet-runtime-8
+    match:
+      names: ["Microsoft .NET Runtime - 8.0.34 (x64)"]
+      publishers: ["Microsoft Corporation"]
+    source:
+      type: winget
+      package: Microsoft.DotNet.Runtime.8
+      version_policy: major
+    verified:
+      at: 2026-11-19
+      how: "winget show --id Microsoft.DotNet.Runtime.8 -e"
+      package_version: 8.0.34
+
+  - id: map:hp-pc-hardware-diagnostics
+    match:
+      names: ["HP PC Hardware Diagnostics Windows"]
+      publishers: ["HP Inc."]
+    source:
+      type: winget
+      package: HP.PCHardwareDiagnostics.Windows
+    verified:
+      at: 2026-11-19
+      how: "winget show --id HP.PCHardwareDiagnostics.Windows -e"
+      package_version: 3.2
+
+  - id: map:pdf24
+    match:
+      names: ["PDF24 Creator 11.33.0"]
+      publishers: ["Geek Software GmbH"]
+    source:
+      type: winget
+      package: geeksoftwareGmbH.PDF24Creator
+    verified:
+      at: 2026-11-19
+      how: "winget show --id geeksoftwareGmbH.PDF24Creator -e"
+      package_version: 11.34.0
+
+  - id: map:python-3-14
+    match:
+      names: ["Python 3.14.8"]
+      publishers: ["Python Software Foundation"]
+    source:
+      type: winget
+      package: Python.Python.3.14
+      version_policy: major
+    verified:
+      at: 2026-11-19
+      how: "winget show --id Python.Python.3.14 -e"
+      package_version: 3.14.8
+
+  - id: map:quicksfv
+    match:
+      names: ["QuickSFV (Remove only)"]
+    source:
+      type: winget
+      package: TotallyUsefulSoftware.QuickSFV
+    verified:
+      at: 2026-11-19
+      how: "winget show --id TotallyUsefulSoftware.QuickSFV -e"
+      package_version: 3.0.0
+
+  - id: map:temurin-17
+    match:
+      names: ["Eclipse Temurin JDK mit Hotspot 17.0.1+12 (x64)"]
+      publishers: ["Eclipse Adoptium"]
+    source:
+      type: winget
+      package: EclipseAdoptium.Temurin.17.JDK
+      version_policy: major
+    verified:
+      at: 2026-11-19
+      how: "winget show --id EclipseAdoptium.Temurin.17.JDK -e"
+      package_version: 17.0.1
+
+  - id: map:vivaldi
+    match:
+      names: ["Vivaldi"]
+      publishers: ["Vivaldi Technologies"]
+    source:
+      type: winget
+      package: Vivaldi.Vivaldi
+    verified:
+      at: 2026-11-19
+      how: "winget show --id Vivaldi.Vivaldi -e"
+      package_version: 8.3.4191.45
+
+  - id: map:wavepad
+    match:
+      names: ["WavePad Audio-Editor"]
+      publishers: ["NCH Software"]
+    source:
+      type: winget
+      package: NCHSoftware.WavePad
+    verified:
+      at: 2026-11-19
+      how: "winget show --id NCHSoftware.WavePad -e"
+      package_version: 20.40
+
+  - id: map:windows-sdk-22621
+    match:
+      names: ["Windows SDK"]
+      publishers: ["Microsoft Corporation"]
+    source:
+      type: winget
+      package: Microsoft.WindowsSDK.10.0.22621
+      version_policy: major
+    verified:
+      at: 2026-11-19
+      how: "winget show --id Microsoft.WindowsSDK.10.0.22621 -e"
+      package_version: 10.0.22621.2428
+
+  - id: map:zoom-vdi-plugin
+    match:
+      names: ["Zoom VDI Plugin Management(64bit)"]
+      publishers: ["Zoom Communications"]
+    source:
+      type: winget
+      package: Zoom.ZoomVDIUniversalPlugin
+    verified:
+      at: 2026-11-19
+      how: "winget show --id Zoom.ZoomVDIUniversalPlugin -e"
+      package_version: 7.0.27210
+
+  # ---------------------------------------------------------------- msstore
+  # Store-Pakete: Installation ueber die Produkt-ID. Sie landen in
+  # manual-install.md, nicht im winget-Stapel, damit sich Store-Installationen
+  # nicht unbemerkt mit einem anderen Konto vermischen.
+
+  - id: map:photos
+    match:
+      names: ["Fotos"]
+      publishers: ["Microsoft Corporation"]
+    source:
+      type: msstore
+      product_id: 9WZDNCRFJBH4
+    verified:
+      at: 2026-11-19
+      how: "winget show --source msstore --id 9WZDNCRFJBH4"
+
+  # ---------------------------------------------------------------- url
+  # Kein winget-Paket vorhanden. Der Report gibt einen Link aus, der Nutzer
+  # installiert selbst. Kein stilles Setup, keine geratene Fremdquelle.
+
+  - id: map:geosetter
+    match:
+      names: ["GeoSetter 3.5.3"]
+      publishers: ["Friedemann Schmidt"]
+    source:
+      type: url
+      url: https://geosetter.de/
+      note: "Freeware, no winget package (verified 2026-11-19)."
+
+  - id: map:ghostscript
+    match:
+      names: ["GPL Ghostscript"]
+      publishers: ["Artifex Software"]
+    source:
+      type: url
+      url: https://ghostscript.com/releases/gsdnld.html
+      note: "Only mutool is in winget, Ghostscript itself is not."
+
+  - id: map:gpsbabel
+    match:
+      names: ["GPSBabel 1.10.0"]
+      publishers: ["GPSBabel"]
+    source:
+      type: url
+      url: https://www.gpsbabel.org/download.html
+      note: "No winget package (verified 2026-11-19)."
+
+  - id: map:lightroom-classic
+    match:
+      names: ["Adobe Lightroom Classic"]
+      publishers: ["Adobe"]
+    source:
+      type: url
+      url: https://www.adobe.com/products/photoshop-lightroom-classic.html
+      note: "Store entry 'Adobe Lightroom' is the cloud version, not Classic."
+
+  - id: map:logitech-capture
+    match:
+      names: ["Logitech Capture"]
+      publishers: ["Logitech"]
+    source:
+      type: url
+      url: https://www.logitech.com/software/capture.html
+      note: "No winget package (verified 2026-11-19)."
+
+  - id: map:minimwatch
+    match:
+      names: ["MinimWatch 2.1"]
+      publishers: ["MinimServer"]
+    source:
+      type: url
+      url: https://minimserver.com/minimwatch.html
+      note: "Java application, no winget package."
+
+  - id: map:nch-debut
+    match:
+      names: ["Debut Video-Aufnahme-Programm"]
+      publishers: ["NCH Software"]
+    source:
+      type: url
+      url: https://www.nchsoftware.com/capture/index.html
+      note: "Only WavePad is in winget, Debut is not."
+
+  - id: map:nch-pixillion
+    match:
+      names: ["Pixillion Bildkonverter"]
+      publishers: ["NCH Software"]
+    source:
+      type: url
+      url: https://www.nchsoftware.com/imageconverter/index.html
+      note: "No winget package (verified 2026-11-19)."
+
+  - id: map:nch-switch
+    match:
+      names: ["Switch Audio-Converter"]
+      publishers: ["NCH Software"]
+    source:
+      type: url
+      url: https://www.nch.com.au/switch/index.html
+      note: "No winget package (verified 2026-11-19)."
+
+  - id: map:opencode
+    match:
+      names: ["opencode"]
+      publishers: ["SST"]
+      winget_id: Anomaly.OpenCode.Desktop
+    source:
+      type: url
+      url: https://opencode.ai/docs/
+      note: "winget maps it to Anomaly.OpenCode.Desktop - a different product."
+    verified:
+      at: 2026-11-19
+      how: "winget show --id Anomaly.OpenCode.Desktop -e (Name: OpenCode 2.3.2)"
+
+  - id: map:yed
+    match:
+      names: ["yEd Graph Editor 3.21.1"]
+      publishers: ["yWorks"]
+    source:
+      type: url
+      url: https://www.yworks.com/products/yed/download
+      note: "No winget package (verified 2026-11-19)."
+
+  # ---------------------------------------------------------------- manual
+  # Kein automatisierbarer Weg bekannt. Der Eintrag landet als Zeile mit
+  # Begruendung im Report - nicht stillschweigend im Nirwana. Diese Eintraege
+  # zaehlen als uebertragbar, aber nicht als automatisch.
+
+  # --- Spiele: Neuinstallation ueber den Store-Client, nicht ueber winget.
+  # Steam-Eintraege (RegistryKey "Steam App <n>") brauchen keinen Tabelleneintrag,
+  # die erledigt die eingebaute Regel.
+
+  - id: map:game-blood
+    group: spiel
+    match:
+      names: ["Blood: Refreshed Supply"]
+    source:
+      type: manual
+      note: "Game: install via the Steam/GOG client."
+
+  - id: map:game-carx
+    group: spiel
+    match:
+      names: ["CarX Street"]
+    source:
+      type: manual
+      note: "Game: install via the Steam/GOG client."
+
+  - id: map:game-cats
+    group: spiel
+    match:
+      names: ["Cats and the Other Lives"]
+    source:
+      type: manual
+      note: "Game: install via the Steam/GOG client."
+
+  - id: map:game-disco-elysium
+    group: spiel
+    match:
+      names: ["Disco Elysium: The Final Cut"]
+    source:
+      type: manual
+      note: "Game: install via the Steam/GOG client."
+
+  - id: map:game-dreamfall
+    group: spiel
+    match:
+      names: ["Dreamfall"]
+    source:
+      type: manual
+      note: "Game: install via the Steam/GOG client."
+
+  - id: map:game-full-throttle
+    group: spiel
+    match:
+      names: ["Full Throttle Remastered"]
+    source:
+      type: manual
+      note: "Game: install via the Steam/GOG client."
+
+  - id: map:game-forza
+    group: spiel
+    match:
+      names: ["Forza Horizon 6"]
+    source:
+      type: manual
+      note: "Game: install via the Xbox app / Microsoft Store."
+
+  - id: map:game-heretic-hexen
+    group: spiel
+    match:
+      names: ["Heretic + Hexen"]
+    source:
+      type: manual
+      note: "Game: install via the Steam/GOG client."
+
+  - id: map:game-industria-2
+    group: spiel
+    match:
+      names: ["INDUSTRIA 2"]
+    source:
+      type: manual
+      note: "Game: install via the Steam/GOG client."
+
+  - id: map:game-kathy-rain
+    group: spiel
+    match:
+      names: ["Kathy Rain: Director's Cut"]
+    source:
+      type: manual
+      note: "Game: install via the Steam/GOG client."
+
+  - id: map:game-keeper
+    group: spiel
+    match:
+      names: ["Keeper"]
+    source:
+      type: manual
+      note: "Game: install via the Steam/GOG client."
+
+  - id: map:game-maniac-mansion
+    group: spiel
+    match:
+      names: ["Maniac Mansion Deluxe"]
+    source:
+      type: manual
+      note: "Freeware game with no distribution source."
+
+  - id: map:game-metro-2033
+    group: spiel
+    match:
+      names: ["METRO 2033 Redux"]
+    source:
+      type: manual
+      note: "Game: install via the Steam/GOG client."
+
+  - id: map:game-multi-medium
+    group: spiel
+    match:
+      names: ["The Multi-Medium"]
+    source:
+      type: manual
+      note: "Game: install via the Steam/GOG client."
+
+  - id: map:game-nfs-heat
+    group: spiel
+    match:
+      names: ["Need for Speed Heat"]
+    source:
+      type: manual
+      note: "Game: install via the EA app / Steam."
+
+  - id: map:game-nfs-hp-remastered
+    group: spiel
+    match:
+      names: ["NFS: Hot Pursuit Remastered"]
+    source:
+      type: manual
+      note: "Game: install via the EA app / Steam."
+
+  - id: map:game-nfs-most-wanted
+    group: spiel
+    match:
+      names: ["Need for Speed: Most Wanted"]
+    source:
+      type: manual
+      note: "Game: install via the EA app / Steam."
+
+  - id: map:game-nine-noir
+    group: spiel
+    match:
+      names: ["Nine Noir Lives"]
+    source:
+      type: manual
+      note: "Game: install via the Steam/GOG client."
+
+  - id: map:game-norco
+    group: spiel
+    match:
+      names: ["NORCO"]
+    source:
+      type: manual
+      note: "Game: install via the Steam/GOG client."
+
+  - id: map:game-papetura
+    group: spiel
+    match:
+      names: ["Papetura"]
+    source:
+      type: manual
+      note: "Game: install via the Steam/GOG client."
+
+  - id: map:game-pentiment
+    group: spiel
+    match:
+      names: ["Pentiment"]
+    source:
+      type: manual
+      note: "Game: install via the Xbox app / Steam."
+
+  - id: map:game-ready-or-not
+    group: spiel
+    match:
+      names: ["Ready or Not"]
+    source:
+      type: manual
+      note: "Game: install via Steam."
+
+  - id: map:game-regiments
+    group: spiel
+    match:
+      names: ["Regiments"]
+    source:
+      type: manual
+      note: "Game: install via Steam."
+
+  - id: map:game-scorn
+    group: spiel
+    match:
+      names: ["Scorn"]
+    source:
+      type: manual
+      note: "Game: install via the Steam/GOG client."
+
+  - id: map:game-stray
+    group: spiel
+    match:
+      names: ["Stray"]
+    source:
+      type: manual
+      note: "Game: install via Steam."
+
+  - id: map:game-thimbleweed
+    group: spiel
+    match:
+      names: ["Thimbleweed Park"]
+    source:
+      type: manual
+      note: "Game: install via the Steam/GOG client."
+
+  - id: map:game-virtuaverse
+    group: spiel
+    match:
+      names: ["VirtuaVerse"]
+    source:
+      type: manual
+      note: "Game: install via the Steam/GOG client."
+
+  - id: map:game-elderscrolls-legends
+    group: spiel
+    match:
+      names: ["The Elder Scrolls: Legends"]
+    source:
+      type: manual
+      note: "Game, discontinued: the Bethesda launcher no longer exists."
+
+  - id: map:game-alyx
+    group: spiel
+    match:
+      names: ["Half-Life: Alyx"]
+    source:
+      type: manual
+      note: "Game: InnoSetup entry, no Steam app entry - check the installation source."
+
+  # ---------------------------------------------------------------- skip
+  # Bewusst nicht migriert. Jeder Eintrag braucht eine Begruendung: skip ist
+  # eine Entscheidung, kein Vergessen. Diese Eintraege stehen mit Grund im
+  # Report und tauchen in keiner Installationsliste auf.
+
+  # --- Treiber, Geraetesoftware, Hersteller-Beigaben.
+  # Diese Pakete sind maschinengebunden oder werden vom Geraetetreiber
+  # mitgebracht. Auf dem Ziel neu vom Hersteller ziehen, nicht migrieren.
+
+  - id: map:amd-chipset
+    match:
+      names: ["AMD Chipset Software"]
+      publishers: ["Advanced Micro Devices"]
+    source:
+      type: skip
+      note: "Chipset driver: target-machine specific, no winget package."
+
+  - id: map:asus-router-discovery
+    match:
+      names: ["ASUS Wireless Router Device Discovery Utility"]
+      publishers: ["ASUS"]
+    source:
+      type: skip
+      note: "Vendor utility, no winget package."
+
+  - id: map:canon-ip7200-driver
+    match:
+      names: ["Canon iP7200 series Printer Driver"]
+      publishers: ["Canon"]
+    source:
+      type: skip
+      note: "Printer driver: reinstall from the vendor."
+
+  - id: map:canon-ip7200-manual
+    match:
+      names: ["Canon iP7200 series On-screen Manual"]
+      publishers: ["Canon"]
+    source:
+      type: skip
+      note: "Manual bundled with the printer driver."
+
+  - id: map:citrix-bcr-plugin
+    match:
+      names: ["Citrix Browser Content Redirection Plug-in"]
+      publishers: ["Citrix"]
+    source:
+      type: skip
+      note: "Ships with Citrix Workspace App, not a standalone product."
+
+  - id: map:citrix-secure-access-ea
+    match:
+      names: ["Citrix Secure Access Endpoint Analysis"]
+      publishers: ["Citrix"]
+    source:
+      type: skip
+      note: "Corporate profile component, configuration comes from the employer."
+
+  - id: map:error-recovery-guide
+    match:
+      names: ["Error Recovery Guide for fi-6130/fi-6230"]
+      publishers: ["PFU"]
+    source:
+      type: skip
+      note: "Bundled with the Fujitsu scanner driver."
+
+  - id: map:fujitsu-usb-hotfix
+    match:
+      names: ["FUJITSU Scanner USB HotFix"]
+      publishers: ["PFU"]
+    source:
+      type: skip
+      note: "Driver hotfix for a specific scanner."
+
+  - id: map:google-usb-driver
+    match:
+      names: ["Windows-Treiberpaket - Google, Inc. (WinUSB) AndroidUsbDeviceClass  (08/28/2014 11.0.0000.00000)"]
+    source:
+      type: skip
+      note: "Windows driver package, not an installable application."
+
+  - id: map:hp-audio-switch
+    match:
+      names: ["HP Audio Switch"]
+      publishers: ["HP Inc."]
+    source:
+      type: skip
+      note: "HP bundled software for a specific device."
+
+  - id: map:hp-documentation
+    match:
+      names: ["HP Documentation"]
+      publishers: ["HP Inc."]
+    source:
+      type: skip
+      note: "HP bundled software, documentation only."
+
+  - id: map:kofax-vrs
+    match:
+      names: ["Kofax VRS"]
+      publishers: ["Kofax"]
+    source:
+      type: skip
+      note: "Scanner software licensed to the device."
+
+  - id: map:kofax-vrs-component
+    match:
+      names: ["Kofax VRS Component Fujitsu fi-6230"]
+      publishers: ["Kofax"]
+    source:
+      type: skip
+      note: "Driver component for a specific scanner."
+
+  - id: map:ms-appcompat-db
+    match:
+      names: ["Microsoft Windows Application Compatibility Fix Database"]
+    source:
+      type: skip
+      note: "Windows component, managed by the system."
+
+  - id: map:mozilla-maintenance-service
+    match:
+      names: ["Mozilla Maintenance Service"]
+      publishers: ["Mozilla"]
+    source:
+      type: skip
+      note: "Installed alongside Firefox and returns with Firefox."
+
+  - id: map:nvidia-driver
+    match:
+      names: ["NVIDIA Grafiktreiber 610.88"]
+      publishers: ["NVIDIA"]
+    source:
+      type: skip
+      note: "Graphics driver: target-machine specific."
+
+  - id: map:paperstream-isis
+    match:
+      names: ["PaperStream IP (ISIS) Bundle"]
+      publishers: ["PFU"]
+    source:
+      type: skip
+      note: "Scanner driver package (ISIS)."
+
+  - id: map:paperstream-twain
+    match:
+      names: ["PaperStream IP (TWAIN)"]
+      publishers: ["PFU"]
+    source:
+      type: skip
+      note: "Scanner driver package (TWAIN)."
+
+  - id: map:realtek-diag
+    match:
+      names: ["Realtek Ethernet Diagnostic Utility"]
+      publishers: ["Realtek"]
+    source:
+      type: skip
+      note: "Network diagnostic tool from the driver."
+
+  - id: map:realtek-usb-ethernet
+    match:
+      names: ["Realtek USB Ethernet Controller All-In-One Windows Driver"]
+      publishers: ["Realtek"]
+    source:
+      type: skip
+      note: "Network driver: target-machine specific."
+
+  - id: map:scanner-utility
+    match:
+      names: ["Scanner Utility for Microsoft Windows V09L21"]
+      publishers: ["FUJITSU"]
+    source:
+      type: skip
+      note: "Scanner utility, bound to the device."
+
+  - id: map:sentinel-protection
+    match:
+      names: ["Sentinel Protection Installer 7.4.0"]
+      publishers: ["SafeNet"]
+    source:
+      type: skip
+      note: "Dongle driver, returns with the application that needs it."
+
+  - id: map:software-operation-panel
+    match:
+      names: ["Software Operation Panel"]
+      publishers: ["PFU"]
+    source:
+      type: skip
+      note: "Scanner configuration service from the Fujitsu driver."
+
+  - id: map:software-operation-panel-nometa
+    match:
+      names: ["Software Operation Panel"]
+    source:
+      type: skip
+      note: "Second ARP entry without version and publisher - cannot be assigned safely."
+
+  - id: map:teams-meeting-addin
+    match:
+      names: ["Microsoft Teams Meeting Add-in for Microsoft Office"]
+      publishers: ["Microsoft"]
+    source:
+      type: skip
+      note: "Installed by Microsoft Teams and returns with Teams."
+
+  - id: map:update-health-tools
+    match:
+      names: ["Microsoft Update Health Tools"]
+      publishers: ["Microsoft Corporation"]
+    source:
+      type: skip
+      note: "Windows update component, not an application."
+
+  - id: map:wsl-update
+    match:
+      names: ["Windows Subsystem for Linux Update"]
+      publishers: ["Microsoft Corporation"]
+    source:
+      type: skip
+      note: "Old WSL kernel update; today's installation runs via 'wsl --install'."
+
+  - id: map:wslg-preview
+    match:
+      names: ["Windows Subsystem for Linux WSLg Preview"]
+      publishers: ["Microsoft Corporation"]
+    source:
+      type: skip
+      note: "Part of WSL. WSL plus its distributions is a separate migration case."
+
+  # --- Kaufsoftware und Rest.
+
+  - id: map:abbyy-finereader
+    match:
+      names: ["ABBYY FineReader 14"]
+      publishers: ["ABBYY"]
+    source:
+      type: manual
+      note: "Paid software: reinstallation requires a license and an ABBYY account."
+
+  - id: map:isobuddy
+    match:
+      names: ["ISOBuddy"]
+    source:
+      type: manual
+      note: "Small freeware tool with no reliable source."

@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  test:
+    name: vet + test + build (Windows)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: go vet
+        run: go vet ./...
+
+      - name: go test
+        run: go test ./...
+
+      - name: go build
+        run: go build -trimpath -ldflags "-s -w" -o cfgbackup.exe ./cmd/cfgbackup
+
+      - name: smoke test
+        run: .\cfgbackup.exe --version
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cfgbackup-windows-amd64
+          path: cfgbackup.exe
