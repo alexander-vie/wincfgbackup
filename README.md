@@ -1,8 +1,10 @@
-# cfgbackup
+# wincfgbackup
 
-**Windows-only.** `cfgbackup` exports the **user configuration** of a Windows
-machine into a directory that drops straight into an existing file-based backup
-(rclone, restic, robocopy, …).
+[![CI](https://github.com/alexander-vie/wincfgbackup/actions/workflows/ci.yml/badge.svg)](https://github.com/alexander-vie/wincfgbackup/actions/workflows/ci.yml)
+
+Windows-only backup of the **user configuration** of a Windows machine,
+exported by the `cfgbackup` command into a directory that drops straight into
+an existing file-based backup (rclone, restic, robocopy, …).
 
 File backups copy files — but the state that actually decides how a machine
 behaves lives in the registry, in the installed software list and in download
